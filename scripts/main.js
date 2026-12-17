@@ -4,7 +4,7 @@
 
   var TOOLS = [
     { key: "image-compressor", name: "Image Compressor", desc: "Shrink images to a target size", url: "/image-compressor.html", icon: "image-down" },
-    { key: "image-resizer", name: "Image Resizer", desc: "Resize & crop for any platform", url: "/image-resizer.html", icon: "crop" },
+    { key: "keygen", name: "Password Generator", desc: "Passwords, UUIDs & hashes, locally", url: "/password-generator.html", icon: "key-round" },
     { key: "csv-cleaner", name: "CSV Cleaner", desc: "Dedupe & tidy messy files", url: "/csv-cleaner.html", icon: "file-text" },
     { key: "pdf-tools", name: "PDF Tools", desc: "Merge, split, rotate, watermark", url: "/pdf-tools.html", icon: "files" },
     { key: "qr-generator", name: "QR Generator", desc: "Beautiful QR codes in seconds", url: "/qr-generator.html", icon: "qrcode" }

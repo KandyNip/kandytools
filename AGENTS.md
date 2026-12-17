@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `/index.html` | lucide | 首页：hero + 工具卡片 + 交替特性区块 + CTA |
 | `/image-compressor.html` | browser-image-compression | 按目标 KB 迭代压缩 JPG/PNG/WebP |
-| `/image-resizer.html` | pica | 按平台预设（igram/推特/YouTube/LinkedIn/自定义）高质量缩放，三种 fit 模式 |
+| `/password-generator.html` | Web Crypto API + blueimp-md5 | Password（长度/字符集/批量 5 条/强度条）/ UUID v4（格式与批量 10）/ Hash（SHA-256/512、SHA-1、MD5）三标签页 |
 | `/csv-cleaner.html` | PapaParse | 去重、去空行/空列、trim、编码修复、分隔符转换，前 10 行预览 |
 | `/pdf-tools.html` | pdf-lib | Merge / Split（页面区间）/ Rotate / Watermark 四个标签页 |
 | `/qr-generator.html` | qr-code-styling | 4 套模板、PNG/SVG 导出、实时预览 |
@@ -24,7 +24,7 @@
 ```
 styles/main.css    # 设计系统（Design Tokens + 全部组件样式，单文件）
 scripts/main.js    # 共享壳：header/footer 注入、toast、formatBytes、saveBlob、related-tools 渲染
-scripts/<tool>.js  # 每个工具页的独立逻辑（压缩/缩放/CSV/PDF/QR）
+scripts/<tool>.js  # 每个工具页的独立逻辑（压缩/密钥/CSV/PDF/QR）
 *.html             # 6 个静态页面（页面自带步骤 1→3 工作区 + 右侧 sidebar）
 ```
 
