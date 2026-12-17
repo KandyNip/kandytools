@@ -155,6 +155,51 @@
         </div>
       </section>
 
+      <section class="info-section">
+        <div class="container">
+          <div class="info-grid">
+            <div class="panel info-card">
+              <div class="page-prose">
+                <h2>Common use cases</h2>
+                <ul>
+                  <li><strong>Cleaning exported CRM data</strong> — Salesforce, HubSpot and similar tools export spreadsheets with duplicates, blank rows and stray columns. Tidy them before analysis or re-import.</li>
+                  <li><strong>Removing duplicates from mailing lists</strong> — Send each contact exactly once. Exact-row dedupe keeps the first occurrence of every identical row.</li>
+                  <li><strong>Fixing encoding issues</strong> — Files from Windows or legacy systems often arrive with garbled characters. BOM stripping and Latin-1 repair fix most of it.</li>
+                  <li><strong>Preparing data for import</strong> — Many systems expect a specific delimiter. Convert to comma, semicolon, tab or pipe in a single step.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel info-card">
+              <div class="page-prose">
+                <h2>Frequently asked questions</h2>
+                <div class="faq">
+                  <details class="faq-item">
+                    <summary>What file types are supported?</summary>
+                    <p>CSV and TSV first, and files separated by semicolons or pipes work too. The delimiter is detected automatically and can be changed for the output.</p>
+                  </details>
+                  <details class="faq-item">
+                    <summary>How does duplicate detection work?</summary>
+                    <p>Full rows are compared exactly, after trimming if that option is enabled. The first occurrence is kept, so row order and casing matter.</p>
+                  </details>
+                  <details class="faq-item">
+                    <summary>Can I preview before downloading?</summary>
+                    <p>Yes. The preview shows the first 10 rows of the actual cleaned data, along with before/after row counts and a count of removed rows.</p>
+                  </details>
+                  <details class="faq-item">
+                    <summary>What encoding formats are handled?</summary>
+                    <p>UTF-8 (including BOM) and common Latin-1 misreads are repaired, and mixed line endings are normalized. The result is always clean UTF-8.</p>
+                  </details>
+                  <details class="faq-item">
+                    <summary>Is my data uploaded anywhere?</summary>
+                    <p>No. Parsing and cleaning happen in your browser; the file never leaves your device.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="related-section">
         <div class="container">
           <h2>Related tools</h2>

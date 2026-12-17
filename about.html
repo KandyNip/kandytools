@@ -44,6 +44,15 @@
                   nothing else. No sign-up, no cloud, no data leaving your device.
                 </p>
 
+                <h2>Why we built this</h2>
+                <p>
+                  Most online tools work the same way: you upload a file, a server processes it, and you download the
+                  result. That means trusting your photos, documents and data exports with a server you know nothing
+                  about. For anything sensitive — contracts, ID photos, customer lists — that's a real concern, not a
+                  theoretical one. We wanted tools that don't ask for that trust. Everything runs in your browser, so
+                  there is simply nothing to hand over.
+                </p>
+
                 <h2>What you can do</h2>
                 <ul>
                   <li>Compress images to an exact target file size</li>
@@ -53,11 +62,38 @@
                   <li>Create secure passwords, UUIDs and hashes</li>
                 </ul>
 
+                <h2>How it works technically</h2>
+                <p>
+                  When you pick a file, your browser reads it locally through the File API. From there, the actual work —
+                  compressing images, parsing CSV grids, editing PDFs, generating hashes — happens in JavaScript and in
+                  browser-native APIs such as Canvas and Web Crypto, inside the tab you already have open. Your file is
+                  never sent anywhere: the only network requests the pages make are for the open-source libraries, which
+                  load from public CDNs.
+                </p>
+
                 <h2>How it stays free</h2>
                 <p>
                   tools. is free to use, with no accounts and no paid tier. Open-source libraries do the heavy lifting:
                   browser-image-compression, PapaParse, pdf-lib, qr-code-styling and blueimp-md5, with icons from Lucide.
                   Because everything runs locally, hosting stays cheap and so does the price: nothing.
+                </p>
+
+                <h2>Built with</h2>
+                <ul>
+                  <li><strong>browser-image-compression</strong> — compresses JPEG, PNG and WebP images to a target file size</li>
+                  <li><strong>PapaParse</strong> — parses CSV and TSV with correct handling of quotes, delimiters and line endings</li>
+                  <li><strong>pdf-lib</strong> — reads and writes PDFs entirely in JavaScript, no server involved</li>
+                  <li><strong>qr-code-styling</strong> — draws styled, scannable QR codes onto a canvas</li>
+                  <li><strong>blueimp-md5</strong> — a small, widely audited MD5 implementation</li>
+                  <li><strong>Web Crypto API</strong> — the browser's built-in cryptography, used for hashes and random generation</li>
+                  <li><strong>Lucide</strong> — the icon set used across the site</li>
+                </ul>
+
+                <h2>What we plan to add</h2>
+                <p>
+                  tools. is an active side project and new tools ship regularly. Audio editing and color tools are next,
+                  along with a few more document utilities. Everything on the roadmap follows the same rule: runs locally,
+                  no uploads, no accounts — just open the page and use it.
                 </p>
 
                 <h2>Privacy</h2>
@@ -69,7 +105,7 @@
 
                 <h2>Contact</h2>
                 <p>
-                  Questions or suggestions? Write to <a href="mailto:hello@tools.example">hello@tools.example</a>.
+                  Questions or suggestions? Write to <a href="mailto:hello@tools-site.com">hello@tools-site.com</a>.
                   We read everything and reply as soon as we can.
                 </p>
               </div>
@@ -94,7 +130,7 @@
             </div>
             <div class="side-card">
               <div class="sc-title"><i data-lucide="mail"></i> Contact</div>
-              <p><a href="mailto:hello@tools.example">hello@tools.example</a></p>
+              <p><a href="mailto:hello@tools-site.com">hello@tools-site.com</a></p>
             </div>
           </aside>
         </div>

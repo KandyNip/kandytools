@@ -27,7 +27,7 @@
 styles/main.css    # 设计系统（Design Tokens + 全部组件样式，单文件）
 scripts/main.js    # 共享壳：header/footer 注入、toast、formatBytes、saveBlob、related 渲染（renderRelated）、footer 法律链接
 scripts/<tool>.js  # 每个工具页的独立逻辑（压缩/密钥/CSV/PDF/QR）
-*.html             # 9 个静态页面（工具页：步骤 1→3 工作区 + 右侧 sidebar；信息页：page-head → panel prose + side）
+*.html             # 9 个静态页面（工具页：步骤 1→3 工作区 + 右侧 sidebar → info-section（use cases + FAQ）→ related；信息页：page-head → panel prose + side）
 sitemap.xml        # 9 页站点地图（域名已在各 head canonical/og:url 中显式写入，改部署域需全局同步）
 robots.txt         # Allow 全部 + Sitemap 引用
 ```
@@ -37,6 +37,8 @@ robots.txt         # Allow 全部 + Sitemap 引用
 - **图标**：Lucide UMD（`https://unpkg.com/lucide@latest/dist/umd/lucide.min.js`），注入 `<i data-lucide="name">` 后必须调用 `window.tools.renderIcons()`。
 - **公共壳**：每个页面 `<header id="site-header">` / `<footer id="site-footer">` 由 main.js 自动填充，勿手工写 header DOM。
 - **related tools**：页面底部 `.related-grid[data-related="xxx"]` 由各工具脚本自动渲染（main.js 提供数据）。
+- **info-section**：每个工具页在 related-section 前含 `.info-section > .container > .info-grid`（use cases panel + FAQ panel，`<details class="faq-item">`），文案用于内容深度（AdSense 审核）；新增工具页须照抄此结构。
+- **信息页 related**：info 页面用 `window.tools.renderRelated(key)` 渲染 `.related-grid[data-related]`（从 TOOLS 中排除自身）。
 - **下载**：统一用 `window.tools.saveBlob(blob, filename)`（objectURL + a[download]，非跨域场景）。
 - **样式**：改 UI 前先读 `DESIGN.md`；只用其中 tokens（`var(--accent)` 等），不新增游离色值/渐变/玻璃拟态。
 - **新增工具页**：照抄任一现有页结构（page-head → workspace(panel+side) → related），脚本挂到 `scripts/<tool>.js`，并在 `main.js` 的 `TOOLS` 列表中登记（header/footer/related 自动生效）。
