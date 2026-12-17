@@ -136,16 +136,6 @@ textarea {
   white-space: nowrap;
 }
 
-.brand .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: grid;
-  place-items: center;
-}
-
 .brand .dot {
   color: var(--accent);
 }
