@@ -1,33 +1,293 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="扣子编程，你的 AI 开发伙伴已就位" />
-    <title>扣子编程 - AI 开发伙伴</title>
+    <title>tools. — Clean client-side utility toolkit</title>
+    <meta
+      name="description"
+      content="Compress images, resize photos, clean CSVs, edit PDFs and generate QR codes — all in your browser. Nothing leaves your device."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6df5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/styles/main.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   </head>
   <body>
-    <div id="app">
-      <main class="main-wrapper">
-        <div class="content-container">
-          <img
-            src="https://lf-coze-web-cdn.coze.cn/obj/eden-cn/lm-lgvj/ljhwZthlaukjlkulzlp/coze-coding/icon/coze-coding.gif"
-            alt="扣子编程 Logo"
-            class="logo-image"
-          />
+    <header id="site-header"></header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
           <div>
-            <div class="text-container">
-              <h1 class="heading">
-                应用开发中
-              </h1>
-              <p class="description">
-                请稍后，页面即将呈现
-              </p>
+            <span class="badge hero-badge"><i data-lucide="shield-check"></i> 100% client-side · no uploads</span>
+            <h1>A clean toolkit for <span class="accent-word">everyday tasks</span>.</h1>
+            <p class="hero-sub">
+              Compress images, resize photos, clean CSVs, edit PDFs and generate QR codes —
+              all in your browser. Nothing leaves your device.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="scroll-tools"><i data-lucide="layout-grid"></i> Browse tools</button>
+              <a class="btn btn-secondary btn-lg" href="/image-compressor.html"><i data-lucide="image-down"></i> Compress an image</a>
+            </div>
+            <span class="hero-note"><i data-lucide="lock"></i> Free forever · no account · no uploads</span>
+          </div>
+
+          <div class="mock-stage" aria-hidden="true">
+            <div class="float-card fc-1">
+              <span class="fc-icon success"><i data-lucide="trending-down"></i></span>
+              <span>-72% file size<small>2.4 MB → 487 KB</small></span>
+            </div>
+            <div class="float-card fc-2">
+              <span class="fc-icon"><i data-lucide="lock"></i></span>
+              <span>Local only<small>Files never leave your device</small></span>
+            </div>
+
+            <div class="mock-window">
+              <div class="mock-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="address">tools./image-compressor</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-app">
+                  <div class="mock-app-head"><i data-lucide="image-down"></i> Image Compressor — target 200 KB</div>
+                  <div class="mock-drop">
+                    <span class="mock-icon"><i data-lucide="upload"></i></span>
+                    Drag &amp; drop an image here<br />or pick a file
+                  </div>
+                  <div class="mock-pane">
+                    <div class="mock-mini">
+                      <span>Original</span>
+                      <strong>2.4 MB</strong>
+                    </div>
+                    <div class="mock-mini good">
+                      <span>Compressed</span>
+                      <strong>487 KB</strong>
+                    </div>
+                  </div>
+                  <div class="mock-bar-line"><div class="fill success"></div></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <!-- Tools grid -->
+      <section class="section section-alt" id="tools">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">Utility toolkit</div>
+            <h2>Five tools. One principle.</h2>
+            <p>Every tool runs locally in your browser. Upload a file, tweak a setting, download the result.</p>
+          </div>
+
+          <div class="tool-grid">
+            <a class="tool-card" href="/image-compressor.html">
+              <span class="tc-icon"><i data-lucide="image-down"></i></span>
+              <h3>Image Compressor</h3>
+              <p>Shrink images to an exact target file size, with presets from 50 KB to 1 MB.</p>
+              <span class="tc-link">Open tool <i data-lucide="arrow-right"></i></span>
+            </a>
+            <a class="tool-card" href="/image-resizer.html">
+              <span class="tc-icon"><i data-lucide="crop"></i></span>
+              <h3>Image Resizer</h3>
+              <p>Resize and crop photos to exact dimensions for Instagram, Twitter, YouTube and more.</p>
+              <span class="tc-link">Open tool <i data-lucide="arrow-right"></i></span>
+            </a>
+            <a class="tool-card" href="/csv-cleaner.html">
+              <span class="tc-icon"><i data-lucide="file-text"></i></span>
+              <h3>CSV Cleaner</h3>
+              <p>Remove duplicates, trim whitespace, fix encoding and convert delimiters in seconds.</p>
+              <span class="tc-link">Open tool <i data-lucide="arrow-right"></i></span>
+            </a>
+            <a class="tool-card" href="/pdf-tools.html">
+              <span class="tc-icon"><i data-lucide="files"></i></span>
+              <h3>PDF Tools</h3>
+              <p>Merge, split, rotate and watermark PDFs without sending documents anywhere.</p>
+              <span class="tc-link">Open tool <i data-lucide="arrow-right"></i></span>
+            </a>
+            <a class="tool-card" href="/qr-generator.html">
+              <span class="tc-icon"><i data-lucide="qrcode"></i></span>
+              <h3>QR Code Generator</h3>
+              <p>Style, size and export beautiful QR codes as PNG or SVG — with a live preview.</p>
+              <span class="tc-link">Open tool <i data-lucide="arrow-right"></i></span>
+            </a>
+
+            <div class="tool-card" style="background: var(--accent-soft); border-color: var(--accent-soft-2)">
+              <span class="tc-icon" style="background: #fff"><i data-lucide="shield-check"></i></span>
+              <h3>Private by design</h3>
+              <p>No servers, no uploads, no accounts. Your files are processed entirely on your device and never leave it.</p>
+              <span class="tc-link" style="cursor: default">That's the whole point <i data-lucide="lock"></i></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section">
+        <div class="container">
+          <!-- 1. Image compressor -->
+          <div class="feature">
+            <div class="feature-copy">
+              <span class="feature-tag"><i data-lucide="image-down"></i> Image Compressor</span>
+              <h2>Compression that hits your target.</h2>
+              <p>
+                Tell it the file size you need — 50 KB, 200 KB, 1 MB — and it iterates on quality
+                until the result fits. No guessing, no pixel-peeping.
+              </p>
+              <ul class="feature-list">
+                <li><i data-lucide="check"></i> Pick presets or enter any target size in KB</li>
+                <li><i data-lucide="check"></i> Iterative compression across JPEG, PNG &amp; WebP</li>
+                <li><i data-lucide="check"></i> Live before &amp; after sizes with reduction %</li>
+              </ul>
+            </div>
+            <div class="feature-media" aria-hidden="true">
+              <div class="fm-row">
+                <div class="fm-preview">
+                  <i data-lucide="image"></i>
+                  <span class="fm-chip">2.4 MB</span>
+                  <span class="fm-chip chip-accent" style="top: 44px">original</span>
+                </div>
+                <div class="fm-stats">
+                  <div class="fm-stat"><span class="k">Before</span><span class="v dim">2 398 KB</span></div>
+                  <div class="fm-stat"><span class="k">After</span><span class="v ok">487 KB</span></div>
+                  <div class="fm-stat"><span class="k">Saved</span><span class="v">72%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Image resizer -->
+          <div class="feature flip">
+            <div class="feature-copy">
+              <span class="feature-tag"><i data-lucide="crop"></i> Image Resizer</span>
+              <h2>Pixel-perfect for every platform.</h2>
+              <p>
+                Just pick the destination — Instagram Post, YouTube Thumbnail, LinkedIn Banner —
+                and let high-quality resampling take care of the rest.
+              </p>
+              <ul class="feature-list">
+                <li><i data-lucide="check"></i> Presets for Instagram, Twitter, YouTube &amp; LinkedIn</li>
+                <li><i data-lucide="check"></i> High-quality Lanczos resampling via pica</li>
+                <li><i data-lucide="check"></i> Cover-crop or fit-to-frame, plus custom sizes</li>
+              </ul>
+            </div>
+            <div class="feature-media" aria-hidden="true">
+              <div class="fm-row">
+                <div class="fm-preview">
+                  <i data-lucide="image"></i>
+                  <span class="fm-chip">source</span>
+                </div>
+                <div class="fm-preview">
+                  <i data-lucide="maximize-2"></i>
+                  <span class="fm-chip chip-accent">1080 × 1080</span>
+                  <span class="fm-chip chip-ok" style="top: 44px">cover</span>
+                </div>
+              </div>
+              <div class="fm-row" style="margin-top: 12px">
+                <div class="fm-preview" style="height: 84px">
+                  <span class="fm-chip chip-accent">1200 × 675</span>
+                </div>
+                <div class="fm-preview" style="height: 84px">
+                  <span class="fm-chip chip-accent">1280 × 720</span>
+                </div>
+                <div class="fm-preview" style="height: 84px">
+                  <span class="fm-chip chip-accent">1584 × 396</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. CSV cleaner -->
+          <div class="feature">
+            <div class="feature-copy">
+              <span class="feature-tag"><i data-lucide="file-text"></i> CSV Cleaner</span>
+              <h2>Messy data, cleaned in one click.</h2>
+              <p>
+                Imports from exports always come with duplicates, blank lines and stray
+                whitespace. Strip it all out before you analyze or re-import.
+              </p>
+              <ul class="feature-list">
+                <li><i data-lucide="check"></i> Remove duplicate rows &amp; empty columns</li>
+                <li><i data-lucide="check"></i> Trim whitespace, fix encoding, convert delimiters</li>
+                <li><i data-lucide="check"></i> Before / after counts and a live preview table</li>
+              </ul>
+            </div>
+            <div class="feature-media" aria-hidden="true">
+              <table class="fm-table">
+                <thead>
+                  <tr><th>Name</th><th>Email</th><th>City</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ada Lovelace</td><td>ada@example.com</td><td>London</td></tr>
+                  <tr class="strike"><td>Ada Lovelace</td><td>ada@example.com</td><td>London</td></tr>
+                  <tr><td class="strike"> </td><td class="strike"></td><td class="strike"></td></tr>
+                  <tr><td>Grace Hopper</td><td>grace@example.com</td><td>New York</td></tr>
+                  <tr><td class="ok">+ dedupe · + trim</td><td colspan="2" class="ok">− 2 rows · 0 cols</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4. PDF + QR -->
+          <div class="feature flip">
+            <div class="feature-copy">
+              <span class="feature-tag"><i data-lucide="files"></i> PDF &amp; QR</span>
+              <h2>Documents done. Codes with character.</h2>
+              <p>
+                Merge, split, rotate or watermark PDFs without uploading a single page. Then
+                generate a QR code that actually looks good on your poster, card or slide.
+              </p>
+              <ul class="feature-list">
+                <li><i data-lucide="check"></i> Merge, split by page range, rotate &amp; watermark PDFs</li>
+                <li><i data-lucide="check"></i> QR templates: classic, rounded, blue and gradient</li>
+                <li><i data-lucide="check"></i> Export SVG or PNG up to 1024px</li>
+              </ul>
+            </div>
+            <div class="feature-media" aria-hidden="true">
+              <div class="fm-duo">
+                <div class="fm-mini-card">
+                  <i data-lucide="merge"></i>
+                  <strong>3 PDFs → 1 file</strong>
+                  <small>merge · split · rotate · watermark</small>
+                </div>
+                <div class="fm-mini-card">
+                  <span class="qrmock"></span>
+                  <strong>QR, styled</strong>
+                  <small>PNG · SVG · up to 1024px</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-banner">
+        <div class="container">
+          <div class="cta-card">
+            <h2>Stop uploading. Start doing.</h2>
+            <p>
+              Five focused tools, zero data collection. Your files stay on your device —
+              processed locally, instantly, every time.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-primary btn-lg" href="/image-compressor.html"><i data-lucide="image-down"></i> Compress an image</a>
+              <a class="btn btn-secondary btn-lg" href="/qr-generator.html"><i data-lucide="qrcode"></i> Make a QR code</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/scripts/main.js"></script>
+    <script>
+      document.getElementById("scroll-tools").addEventListener("click", function () {
+        document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
+      });
+    </script>
   </body>
 </html>

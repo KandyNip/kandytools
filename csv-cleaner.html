@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSV Cleaner — tools.</title>
+    <meta
+      name="description"
+      content="Remove duplicates, trim whitespace, fix encoding and convert delimiters in CSV and TSV files — right in your browser."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6df5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-head">
+        <div class="container">
+          <span class="page-tag"><i data-lucide="file-text"></i> Data Tool</span>
+          <h1>Tidy up messy CSV &amp; TSV files.</h1>
+          <p>Remove duplicates, trim whitespace, fix encoding and switch delimiters — in seconds, without uploading anything.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section">
+        <div class="container workspace">
+          <div class="panel">
+            <!-- Step 1: upload -->
+            <div class="panel-block">
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <span class="step-title">Upload your file</span>
+              </div>
+              <div class="upload-zone" id="upload-zone">
+                <span class="zone-icon"><i data-lucide="upload"></i></span>
+                <h3>Drag &amp; drop a CSV or TSV file</h3>
+                <p>Comma, semicolon or tab separated · up to ~20 MB</p>
+                <div class="zone-actions">
+                  <button class="btn btn-secondary btn-sm" id="pick-btn"><i data-lucide="folder-open"></i> Pick a file</button>
+                </div>
+              </div>
+              <input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain" class="hidden" />
+              <div class="file-row hidden" id="file-row">
+                <span class="fr-icon"><i data-lucide="file-text"></i></span>
+                <div class="fr-main">
+                  <div class="fr-name" id="file-name">data.csv</div>
+                  <div class="fr-meta" id="file-meta">— rows</div>
+                </div>
+                <button class="fr-remove" id="file-remove" title="Remove file"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+
+            <!-- Step 2: options -->
+            <div class="panel-block" id="options-block">
+              <div class="step-head">
+                <span class="step-num">2</span>
+                <div>
+                  <div class="step-title">Pick your cleanups</div>
+                  <div class="step-sub">Applied in order: trim → empties → duplicates → columns</div>
+                </div>
+              </div>
+              <div class="check-list" id="opts">
+                <label class="check-item">
+                  <input type="checkbox" id="opt-dup" checked />
+                  <span><strong>Remove duplicate rows</strong><small>Keeps the first occurrence of identical rows.</small></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-trim" checked />
+                  <span><strong>Trim whitespace</strong><small>Strips leading/trailing spaces from every cell.</small></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-empty-row" checked />
+                  <span><strong>Remove empty rows</strong><small>Drops rows where every cell is blank.</small></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-empty-col" />
+                  <span><strong>Remove empty columns</strong><small>Drops columns with no data in any row.</small></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-encoding" checked />
+                  <span><strong>Fix encoding</strong><small>Strip BOM, normalize line endings, repair misread Latin-1.</small></span>
+                </label>
+              </div>
+              <div class="divider"></div>
+              <div class="field">
+                <div class="field-label"><span>Output delimiter</span><span class="field-hint">how the cleaned file is written</span></div>
+                <select class="select" id="delimiter-select">
+                  <option value=",">Comma ( , ) — CSV</option>
+                  <option value=";">Semicolon ( ; )</option>
+                  <option value="\t">Tab ( ⇥ ) — TSV</option>
+                  <option value="|">Pipe ( | )</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="clean-btn" disabled><i data-lucide="wand-2"></i> Clean file</button>
+            </div>
+
+            <!-- Step 3: result -->
+            <div class="panel-block hidden" id="result-block">
+              <div class="step-head">
+                <span class="step-num">3</span>
+                <span class="step-title">Result</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box"><span class="k">Rows before</span><span class="v dim" id="stat-before">—</span></div>
+                <div class="stat-box"><span class="k">Rows after</span><span class="v ok" id="stat-after">—</span></div>
+                <div class="stat-box"><span class="k">Removed</span><span class="v" id="stat-removed">—</span><span class="v-sub" id="stat-removed-detail">rows</span></div>
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Preview — first 10 rows</span><span class="field-hint" id="preview-count"></span></div>
+                <div class="data-table-wrap">
+                  <table class="data-table" id="preview-table"><tbody id="preview-body"></tbody></table>
+                </div>
+              </div>
+              <div class="flex-gap">
+                <button class="btn btn-primary" id="download-btn"><i data-lucide="download"></i> Download cleaned file</button>
+                <button class="btn btn-secondary" id="reset-btn"><i data-lucide="refresh-cw"></i> Clean another</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="side">
+            <div class="side-card privacy-card">
+              <div class="sc-title"><i data-lucide="shield-check" class="ok"></i> Private by design</div>
+              <p>Files processed locally. Nothing is uploaded — parsing and cleaning happen entirely in your browser.</p>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="info"></i> How it works</div>
+              <ol class="how-list">
+                <li><span class="how-num">1</span>PapaParse reads the file and auto-detects quotes, delimiters and line endings.</li>
+                <li><span class="how-num">2</span>Your chosen cleanups run in a fixed, safe order on the parsed grid.</li>
+                <li><span class="how-num">3</span>The cleaned grid is re-serialized and offered as a download.</li>
+              </ol>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="lightbulb"></i> Tips</div>
+              <ul class="tips-list">
+                <li><i data-lucide="chevron-right"></i>Duplicate detection compares full rows, so order and casing matter.</li>
+                <li><i data-lucide="chevron-right"></i>Enable "Remove empty columns" only when you're sure the header names aren't meaningful.</li>
+                <li><i data-lucide="chevron-right"></i>The preview shows real cleaned data — verify before you download.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <div class="container">
+          <h2>Related tools</h2>
+          <div class="related-grid" data-related="csv-cleaner"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/scripts/main.js"></script>
+    <script src="/scripts/csv-cleaner.js"></script>
+  </body>
+</html>

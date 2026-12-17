@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Generator — tools.</title>
+    <meta
+      name="description"
+      content="Generate beautiful, styled QR codes with live preview. Export as PNG or SVG up to 1024px — entirely in your browser."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6df5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-head">
+        <div class="container">
+          <span class="page-tag"><i data-lucide="qrcode"></i> Generate Tool</span>
+          <h1>Generate beautiful QR codes.</h1>
+          <p>Style, size and download QR codes for any URL or text — with a live preview, right in your browser.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section">
+        <div class="container workspace">
+          <div class="panel">
+            <!-- Step 1: content -->
+            <div class="panel-block">
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <span class="step-title">Enter a URL or text</span>
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Content</span><span class="field-hint">URLs scannable by any camera</span></div>
+                <input type="text" class="input" id="qr-data" placeholder="https://example.com" value="https://example.com" />
+              </div>
+            </div>
+
+            <!-- Step 2: style -->
+            <div class="panel-block">
+              <div class="step-head">
+                <span class="step-num">2</span>
+                <div>
+                  <div class="step-title">Style it</div>
+                  <div class="step-sub">The preview updates as you type</div>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Template</span></div>
+                <div class="chips" id="template-chips">
+                  <button class="chip active" data-template="classic">
+                    <span class="swatch" style="background: #1f2937"></span>Classic
+                  </button>
+                  <button class="chip" data-template="rounded">
+                    <span class="swatch" style="background: #1f2937; border-radius: 4px"></span>Rounded
+                  </button>
+                  <button class="chip" data-template="blue">
+                    <span class="swatch" style="background: #4f6df5"></span>Blue
+                  </button>
+                  <button class="chip" data-template="gradient">
+                    <span class="swatch" style="background: linear-gradient(135deg, #4f6df5, #8b5cf6)"></span>Gradient
+                  </button>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <div class="field-label"><span>Size</span></div>
+                  <select class="select" id="size-select">
+                    <option value="256" selected>256 × 256 px</option>
+                    <option value="512">512 × 512 px</option>
+                    <option value="1024">1024 × 1024 px</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Error correction</span><span class="field-hint">H = tougher logo overlays</span></div>
+                  <select class="select" id="ec-select">
+                    <option value="L">L — 7%</option>
+                    <option value="M" selected>M — 15%</option>
+                    <option value="Q">Q — 25%</option>
+                    <option value="H">H — 30%</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Download as</span></div>
+                  <select class="select" id="format-select">
+                    <option value="png" selected>PNG — raster</option>
+                    <option value="svg">SVG — vector</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: preview + download -->
+            <div class="panel-block">
+              <div class="step-head">
+                <span class="step-num">3</span>
+                <span class="step-title">Preview &amp; download</span>
+              </div>
+              <div class="qr-preview-box" id="qr-preview">
+                <div class="qr-empty" id="qr-empty">
+                  <i data-lucide="qrcode"></i>
+                  Type something above — the code renders here live.
+                </div>
+              </div>
+              <div style="margin-top: 16px" class="flex-gap">
+                <button class="btn btn-primary" id="download-btn" disabled><i data-lucide="download"></i> Download QR code</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="side">
+            <div class="side-card privacy-card">
+              <div class="sc-title"><i data-lucide="shield-check" class="ok"></i> Private by design</div>
+              <p>Generated locally. Nothing is uploaded — the code is rendered in your browser in real time.</p>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="info"></i> How it works</div>
+              <ol class="how-list">
+                <li><span class="how-num">1</span>The qr-code-styling library encodes your text into a QR matrix on-device.</li>
+                <li><span class="how-num">2</span>Finders and modules are drawn with your chosen style and colors.</li>
+                <li><span class="how-num">3</span>Export the render as PNG or vector SVG — no watermark, no server.</li>
+              </ol>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="lightbulb"></i> Tips</div>
+              <ul class="tips-list">
+                <li><i data-lucide="chevron-right"></i>Keep 2× padding of quiet space around the code so scanners work.</li>
+                <li><i data-lucide="chevron-right"></i>Long text = denser codes; raise error correction only when needed.</li>
+                <li><i data-lucide="chevron-right"></i>Use SVG for print — it stays crisp at any size.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <div class="container">
+          <h2>Related tools</h2>
+          <div class="related-grid" data-related="qr-generator"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/scripts/main.js"></script>
+    <script src="/scripts/qr.js"></script>
+  </body>
+</html>

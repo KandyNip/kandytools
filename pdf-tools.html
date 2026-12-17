@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Tools — tools.</title>
+    <meta
+      name="description"
+      content="Merge, split, rotate and watermark PDFs directly in your browser. Nothing is uploaded to any server."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6df5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-head">
+        <div class="container">
+          <span class="page-tag"><i data-lucide="files"></i> Document Tool</span>
+          <h1>Merge, split, rotate &amp; watermark PDFs.</h1>
+          <p>All the document fixes you need, without sending files anywhere. Pick an operation and go.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section">
+        <div class="container workspace">
+          <div class="panel">
+            <!-- Operation tabs -->
+            <div class="panel-block" style="padding-bottom: 20px">
+              <div class="seg" id="op-tabs">
+                <button class="seg-btn active" data-mode="merge"><i data-lucide="merge"></i> Merge</button>
+                <button class="seg-btn" data-mode="split"><i data-lucide="scissors"></i> Split</button>
+                <button class="seg-btn" data-mode="rotate"><i data-lucide="rotate-cw"></i> Rotate</button>
+                <button class="seg-btn" data-mode="watermark"><i data-lucide="droplets"></i> Watermark</button>
+              </div>
+            </div>
+
+            <!-- Step 1: upload -->
+            <div class="panel-block">
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <span class="step-title" id="upload-title">Add PDFs to merge</span>
+              </div>
+              <div class="upload-zone" id="upload-zone">
+                <span class="zone-icon"><i data-lucide="upload"></i></span>
+                <h3>Drag &amp; drop PDF files</h3>
+                <p id="upload-hint">Pick two or more PDFs to combine into one</p>
+                <div class="zone-actions">
+                  <button class="btn btn-secondary btn-sm" id="pick-btn"><i data-lucide="folder-open"></i> Pick file(s)</button>
+                </div>
+              </div>
+              <input type="file" id="file-input" accept="application/pdf,.pdf" class="hidden" multiple />
+              <div id="file-rows" class="hidden" style="margin-top: 12px"></div>
+            </div>
+
+            <!-- Step 2: operation settings -->
+            <div class="panel-block">
+
+              <!-- Merge settings -->
+              <div class="pdf-tabs-content active" data-op-content="merge">
+                <div class="step-head">
+                  <span class="step-num">2</span>
+                  <div>
+                    <div class="step-title">Combine into one</div>
+                    <div class="step-sub" id="merge-info">0 files · order follows the list</div>
+                  </div>
+                </div>
+                <div class="flex-gap">
+                  <button class="btn btn-primary" id="merge-btn" disabled><i data-lucide="merge"></i> Merge PDFs</button>
+                  <button class="btn btn-secondary" id="clear-files-btn"><i data-lucide="trash-2"></i> Clear files</button>
+                </div>
+              </div>
+
+              <!-- Split settings -->
+              <div class="pdf-tabs-content" data-op-content="split">
+                <div class="step-head">
+                  <span class="step-num">2</span>
+                  <div>
+                    <div class="step-title">Extract pages by range</div>
+                    <div class="step-sub" id="split-info">No document loaded</div>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Page range(s)</span><span class="field-hint">e.g. 1-3, 5, 7-9</span></div>
+                  <input type="text" class="input" id="split-range" placeholder="1-3, 5, 7-9" value="1-3" />
+                </div>
+                <button class="btn btn-primary" id="split-btn" disabled><i data-lucide="scissors"></i> Extract pages</button>
+              </div>
+
+              <!-- Rotate settings -->
+              <div class="pdf-tabs-content" data-op-content="rotate">
+                <div class="step-head">
+                  <span class="step-num">2</span>
+                  <div>
+                    <div class="step-title">Rotate pages</div>
+                    <div class="step-sub" id="rotate-info">No document loaded</div>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Rotation</span></div>
+                  <select class="select" id="rotate-angle">
+                    <option value="90">90° clockwise</option>
+                    <option value="180">180°</option>
+                    <option value="270">270° clockwise (90° counter)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Apply to</span></div>
+                  <select class="select" id="rotate-target">
+                    <option value="all" selected>All pages</option>
+                    <option value="range">Page range…</option>
+                  </select>
+                </div>
+                <div class="field hidden" id="rotate-range-wrap">
+                  <div class="field-label"><span>Page range</span><span class="field-hint">e.g. 2-5</span></div>
+                  <input type="text" class="input" id="rotate-range" placeholder="2-5" value="2-5" />
+                </div>
+                <button class="btn btn-primary" id="rotate-btn" disabled><i data-lucide="rotate-cw"></i> Rotate pages</button>
+              </div>
+
+              <!-- Watermark settings -->
+              <div class="pdf-tabs-content" data-op-content="watermark">
+                <div class="step-head">
+                  <span class="step-num">2</span>
+                  <div>
+                    <div class="step-title">Add a text watermark</div>
+                    <div class="step-sub" id="watermark-info">No document loaded</div>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Watermark text</span></div>
+                  <input type="text" class="input" id="wm-text" placeholder="CONFIDENTIAL" value="CONFIDENTIAL" />
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Text size</span><span class="field-hint" id="wm-size-val">60 px</span></div>
+                  <div class="range-box">
+                    <input type="range" id="wm-size" min="14" max="140" step="1" value="60" />
+                    <span class="range-value" id="wm-size-out">60</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Opacity</span><span class="field-hint" id="wm-op-val">25%</span></div>
+                  <div class="range-box">
+                    <input type="range" id="wm-opacity" min="5" max="80" step="1" value="25" />
+                    <span class="range-value" id="wm-op-out">25%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Angle</span></div>
+                  <select class="select" id="wm-angle">
+                    <option value="-45" selected>Diagonal −45°</option>
+                    <option value="0">Horizontal 0°</option>
+                    <option value="45">Diagonal +45°</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" id="watermark-btn" disabled><i data-lucide="droplets"></i> Add watermark</button>
+              </div>
+            </div>
+
+            <!-- Step 3: result -->
+            <div class="panel-block hidden" id="result-block">
+              <div class="step-head">
+                <span class="step-num">3</span>
+                <span class="step-title">Result</span>
+              </div>
+              <div class="file-row">
+                <span class="fr-icon"><i data-lucide="file-text"></i></span>
+                <div class="fr-main">
+                  <div class="fr-name" id="result-name">output.pdf</div>
+                  <div class="fr-meta" id="result-meta">—</div>
+                </div>
+              </div>
+              <div class="flex-gap">
+                <button class="btn btn-primary" id="download-btn"><i data-lucide="download"></i> Download PDF</button>
+                <button class="btn btn-secondary" id="reset-btn"><i data-lucide="refresh-cw"></i> Start over</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="side">
+            <div class="side-card privacy-card">
+              <div class="sc-title"><i data-lucide="shield-check" class="ok"></i> Private by design</div>
+              <p>Files processed locally. Nothing is uploaded — your PDFs are never sent to a server.</p>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="info"></i> How it works</div>
+              <ol class="how-list">
+                <li><span class="how-num">1</span>pdf-lib reads the PDF structure straight from your local file.</li>
+                <li><span class="how-num">2</span>Pages are copied, extracted, rotated or annotated in memory.</li>
+                <li><span class="how-num">3</span>The result is written back to a fresh PDF and downloaded.</li>
+              </ol>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="lightbulb"></i> Tips</div>
+              <ul class="tips-list">
+                <li><i data-lucide="chevron-right"></i>Encrypted PDFs are opened in a best-effort mode; strong passwords still block editing.</li>
+                <li><i data-lucide="chevron-right"></i>Use "1-3, 5, 7-9" syntax for split ranges — duplicates are ignored.</li>
+                <li><i data-lucide="chevron-right"></i>Watermark text is baked into the PDF content — it can't be toggled off.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <div class="container">
+          <h2>Related tools</h2>
+          <div class="related-grid" data-related="pdf-tools"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/scripts/main.js"></script>
+    <script src="/scripts/pdf-tools.js"></script>
+  </body>
+</html>

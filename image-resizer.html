@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Resizer — tools.</title>
+    <meta
+      name="description"
+      content="Resize and crop images to exact dimensions for Instagram, Twitter, YouTube and LinkedIn — with high-quality resampling, right in your browser."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6df5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pica@9.0.1/dist/pica.min.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-head">
+        <div class="container">
+          <span class="page-tag"><i data-lucide="crop"></i> Image Tool</span>
+          <h1>Resize images for any platform.</h1>
+          <p>Crop and scale photos to exact dimensions with high-quality resampling — completely offline, in your browser.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section">
+        <div class="container workspace">
+          <div class="panel">
+            <!-- Step 1: upload -->
+            <div class="panel-block">
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <span class="step-title">Upload an image</span>
+              </div>
+              <div class="upload-zone" id="upload-zone">
+                <span class="zone-icon"><i data-lucide="upload"></i></span>
+                <h3>Drag &amp; drop an image here</h3>
+                <p>JPG, PNG or WebP · any size</p>
+                <div class="zone-actions">
+                  <button class="btn btn-secondary btn-sm" id="pick-btn"><i data-lucide="folder-open"></i> Pick a file</button>
+                </div>
+              </div>
+              <input type="file" id="file-input" accept="image/*" class="hidden" />
+              <div class="file-row hidden" id="file-row">
+                <span class="fr-icon"><i data-lucide="image"></i></span>
+                <div class="fr-main">
+                  <div class="fr-name" id="file-name">photo.jpg</div>
+                  <div class="fr-meta" id="file-meta">— × —</div>
+                </div>
+                <button class="fr-remove" id="file-remove" title="Remove file"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+
+            <!-- Step 2: settings -->
+            <div class="panel-block" id="settings-block">
+              <div class="step-head">
+                <span class="step-num">2</span>
+                <div>
+                  <div class="step-title">Choose the destination</div>
+                  <div class="step-sub">Presets match common platform dimensions</div>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Platform preset</span></div>
+                <select class="select" id="preset-select">
+                  <option value="instagram-post" selected>Instagram Post — 1080 × 1080</option>
+                  <option value="instagram-story">Instagram Story — 1080 × 1920</option>
+                  <option value="twitter-post">Twitter Post — 1200 × 675</option>
+                  <option value="youtube-thumb">YouTube Thumbnail — 1280 × 720</option>
+                  <option value="linkedin-banner">LinkedIn Banner — 1584 × 396</option>
+                  <option value="custom">Custom size…</option>
+                </select>
+              </div>
+              <div class="hidden" id="custom-dims">
+                <div class="field-row">
+                  <div class="field">
+                    <div class="field-label"><span>Width (px)</span></div>
+                    <input type="number" class="input" id="custom-w" min="8" max="8192" value="1200" />
+                  </div>
+                  <div class="field">
+                    <div class="field-label"><span>Height (px)</span></div>
+                    <input type="number" class="input" id="custom-h" min="8" max="8192" value="675" />
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Fit mode</span><span class="field-hint">cover crops · contain letterboxes</span></div>
+                <div class="seg" id="fit-seg">
+                  <button class="seg-btn active" data-fit="cover"><i data-lucide="maximize-2"></i> Cover (crop)</button>
+                  <button class="seg-btn" data-fit="contain"><i data-lucide="shrink"></i> Contain (fit)</button>
+                  <button class="seg-btn" data-fit="exact"><i data-lucide="stretch-horizontal"></i> Exact (stretch)</button>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Output format</span></div>
+                <select class="select" id="format-select">
+                  <option value="image/jpeg" selected>JPEG (best for photos)</option>
+                  <option value="image/png">PNG (transparency)</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="resize-btn" disabled><i data-lucide="crop"></i> Resize image</button>
+            </div>
+
+            <!-- Step 3: result -->
+            <div class="panel-block hidden" id="result-block">
+              <div class="step-head">
+                <span class="step-num">3</span>
+                <span class="step-title">Result</span>
+              </div>
+              <div id="progress-wrap" class="hidden">
+                <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+              </div>
+              <div class="preview-box">
+                <div class="preview-item">
+                  <div class="pv-label"><span>Original</span><i data-lucide="file"></i></div>
+                  <div class="pv-media"><img id="orig-img" alt="Original preview" /></div>
+                </div>
+                <div class="preview-item">
+                  <div class="pv-label"><span>Resized</span><i data-lucide="check-circle-2" style="color: var(--success)"></i></div>
+                  <div class="pv-media"><img id="resized-img" alt="Resized preview" /></div>
+                </div>
+              </div>
+              <div class="stat-grid" style="margin-top: 16px">
+                <div class="stat-box"><span class="k">Original size</span><span class="v dim" id="stat-orig-dims">—</span><span class="v-sub" id="stat-orig-size">—</span></div>
+                <div class="stat-box"><span class="k">New size</span><span class="v" id="stat-new-dims">—</span><span class="v-sub" id="stat-new-size">—</span></div>
+                <div class="stat-box"><span class="k">Mode</span><span class="v ok" id="stat-mode">—</span><span class="v-sub" id="stat-format">—</span></div>
+              </div>
+              <div class="flex-gap">
+                <button class="btn btn-primary" id="download-btn"><i data-lucide="download"></i> Download resized image</button>
+                <button class="btn btn-secondary" id="reset-btn"><i data-lucide="refresh-cw"></i> Resize another</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="side">
+            <div class="side-card privacy-card">
+              <div class="sc-title"><i data-lucide="shield-check" class="ok"></i> Private by design</div>
+              <p>Files processed locally. Nothing is uploaded — resizing happens entirely in your browser.</p>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="info"></i> How it works</div>
+              <ol class="how-list">
+                <li><span class="how-num">1</span>Your image is decoded into a canvas directly on your device.</li>
+                <li><span class="how-num">2</span>pica resamples it with a high-quality Lanczos filter.</li>
+                <li><span class="how-num">3</span>The result is cropped or letterboxed to the target and downloaded.</li>
+              </ol>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="lightbulb"></i> Tips</div>
+              <ul class="tips-list">
+                <li><i data-lucide="chevron-right"></i>Use Cover for square social posts — it crops, never distorts.</li>
+                <li><i data-lucide="chevron-right"></i>Up-scaling small images lowers quality; start from the largest source you have.</li>
+                <li><i data-lucide="chevron-right"></i>Keep transparency: pick PNG when the source has an alpha channel.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <div class="container">
+          <h2>Related tools</h2>
+          <div class="related-grid" data-related="image-resizer"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/scripts/main.js"></script>
+    <script src="/scripts/resizer.js"></script>
+  </body>
+</html>
