@@ -140,6 +140,17 @@ textarea {
   color: var(--accent);
 }
 
+.brand .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+.brand .brand-mark svg {
+  width: 1em;
+  height: 1em;
+}
+
 .main-nav {
   display: flex;
   align-items: center;

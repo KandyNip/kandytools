@@ -31,7 +31,7 @@
     el.innerHTML =
       '<div class="container header-inner">' +
       '<a class="brand" href="/" aria-label="tools. home">' +
-      'tools<span class="dot">.</span>' +
+      '<span class="brand-mark"><i data-lucide="wrench"></i></span>tools<span class="dot">.</span>' +
       "</a>" +
       '<nav class="main-nav" aria-label="Tools">' + nav + "</nav>" +
       '<a class="btn btn-primary btn-sm header-cta" href="/qr-generator.html">Try free</a>' +
@@ -49,7 +49,7 @@
       '<div class="container">' +
       '<div class="footer-grid">' +
       '<div class="footer-brand">' +
-      '<a class="brand" href="/">tools<span class="dot">.</span></a>' +
+      '<a class="brand" href="/"><span class="brand-mark"><i data-lucide="wrench"></i></span>tools<span class="dot">.</span></a>' +
       "<p>A clean toolkit for everyday tasks. Every tool runs entirely in your browser — fast, private and free.</p>" +
       "</div>" +
       '<div class="footer-links">' + links + "</div>" +
