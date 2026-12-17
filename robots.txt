@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/sitemap.xml

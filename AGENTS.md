@@ -2,16 +2,18 @@
 
 ## 项目概览
 
-`tools.` — 纯前端（vanilla HTML/CSS/JS）本地工具集合，共 5 个工具 + 首页。**全部处理均在浏览器端完成，无任何服务端上传**。
+`tools.` — 纯前端（vanilla HTML/CSS/JS）本地工具集合，共 5 个工具 + 首页 + 3 个信息页（About/Privacy/Terms，AdSense 审核用）。**全部处理均在浏览器端完成，无任何服务端上传**。
 
 | 页面 | 依赖库（CDN） | 功能 |
 | --- | --- | --- |
-| `/index.html` | lucide | 首页：hero + 工具卡片 + 交替特性区块 + CTA |
+| `/index.html` | lucide | 首页：hero + 工具卡片 + 交替特性区块 + CTA；含 WebApplication JSON-LD |
 | `/image-compressor.html` | browser-image-compression | 按目标 KB 迭代压缩 JPG/PNG/WebP |
 | `/password-generator.html` | Web Crypto API + blueimp-md5 | Password（长度/字符集/批量 5 条/强度条）/ UUID v4（格式与批量 10）/ Hash（SHA-256/512、SHA-1、MD5）三标签页 |
 | `/csv-cleaner.html` | PapaParse | 去重、去空行/空列、trim、编码修复、分隔符转换，前 10 行预览 |
 | `/pdf-tools.html` | pdf-lib | Merge / Split（页面区间）/ Rotate / Watermark 四个标签页 |
 | `/qr-generator.html` | qr-code-styling | 4 套模板、PNG/SVG 导出、实时预览 |
+| `/about.html` `/privacy.html` `/terms.html` | lucide | 信息页：page-head + panel 内容 + side 卡片 + related 网格 |
+| `/sitemap.xml` `/robots.txt` | — | SEO：站点地图（9 页）与爬虫规则
 
 ## 构建与运行
 
@@ -23,9 +25,11 @@
 
 ```
 styles/main.css    # 设计系统（Design Tokens + 全部组件样式，单文件）
-scripts/main.js    # 共享壳：header/footer 注入、toast、formatBytes、saveBlob、related-tools 渲染
+scripts/main.js    # 共享壳：header/footer 注入、toast、formatBytes、saveBlob、related 渲染（renderRelated）、footer 法律链接
 scripts/<tool>.js  # 每个工具页的独立逻辑（压缩/密钥/CSV/PDF/QR）
-*.html             # 6 个静态页面（页面自带步骤 1→3 工作区 + 右侧 sidebar）
+*.html             # 9 个静态页面（工具页：步骤 1→3 工作区 + 右侧 sidebar；信息页：page-head → panel prose + side）
+sitemap.xml        # 9 页站点地图（域名已在各 head canonical/og:url 中显式写入，改部署域需全局同步）
+robots.txt         # Allow 全部 + Sitemap 引用
 ```
 
 ## 约定与规范

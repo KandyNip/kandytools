@@ -56,6 +56,7 @@
       "</div>" +
       '<div class="footer-bottom">' +
       '<span class="privacy-note"><i data-lucide="shield-check"></i> All processing happens locally — files never leave your device.</span>' +
+      '<span class="footer-legal"><a href="/about.html">About</a><span class="sep">·</span><a href="/privacy.html">Privacy</a><span class="sep">·</span><a href="/terms.html">Terms</a></span>' +
       "<span>© " + new Date().getFullYear() + " tools. &mdash; built for privacy</span>" +
       "</div>" +
       "</div>";
@@ -119,12 +120,30 @@
     }, 5000);
   }
 
+  /* render the related-tools grid from a [data-related] host (info pages) */
+  function renderRelated(excludeKey) {
+    var host = document.querySelector("[data-related]");
+    if (!host || host.children.length) return;
+    var html = "";
+    TOOLS.forEach(function (t) {
+      if (t.key === excludeKey) return;
+      html +=
+        '<a class="related-item" href="' + t.url + '">' +
+        '<span class="ri-icon"><i data-lucide="' + t.icon + '"></i></span>' +
+        '<span><span class="ri-name" style="display:block">' + t.name + "</span><span class=\"ri-desc\">" + t.desc + "</span></span>" +
+        "</a>";
+    });
+    host.innerHTML = html;
+    renderIcons();
+  }
+
   window.tools = {
     TOOLS: TOOLS,
     toast: toast,
     formatBytes: formatBytes,
     saveBlob: saveBlob,
-    renderIcons: renderIcons
+    renderIcons: renderIcons,
+    renderRelated: renderRelated
   };
 
   /* script runs at end of body — DOM is ready */

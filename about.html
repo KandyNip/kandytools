@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — tools.</title>
+    <meta
+      name="description"
+      content="tools. is a free toolkit that runs entirely in your own browser. Compress images, clean CSVs, edit PDFs and more — no uploads, no accounts, no tracking."
+    />
+    <link rel="canonical" href="https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About — tools." />
+    <meta
+      property="og:description"
+      content="tools. is a free toolkit that runs entirely in your own browser. Compress images, clean CSVs, edit PDFs and more — no uploads, no accounts, no tracking."
+    />
+    <meta property="og:url" content="https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/about.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6df5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-head">
+        <div class="container">
+          <span class="page-tag"><i data-lucide="info"></i> About</span>
+          <h1>Small tools, built to be private.</h1>
+          <p>tools. is a free collection of everyday utilities that run entirely in your browser. No accounts, no uploads, no tracking.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section">
+        <div class="container workspace">
+          <div class="panel">
+            <div class="panel-block">
+              <div class="page-prose">
+                <h2>What this is</h2>
+                <p>
+                  tools. started with a simple annoyance: most utility sites want your email, upload your files to a server,
+                  or push a subscription. We built the opposite. A handful of small, focused tools that do their job and
+                  nothing else. No sign-up, no cloud, no data leaving your device.
+                </p>
+
+                <h2>What you can do</h2>
+                <ul>
+                  <li>Compress images to an exact target file size</li>
+                  <li>Clean up messy CSV and TSV exports</li>
+                  <li>Merge, split, rotate and watermark PDFs</li>
+                  <li>Generate styled QR codes for any link or text</li>
+                  <li>Create secure passwords, UUIDs and hashes</li>
+                </ul>
+
+                <h2>How it stays free</h2>
+                <p>
+                  tools. is free to use, with no accounts and no paid tier. Open-source libraries do the heavy lifting:
+                  browser-image-compression, PapaParse, pdf-lib, qr-code-styling and blueimp-md5, with icons from Lucide.
+                  Because everything runs locally, hosting stays cheap and so does the price: nothing.
+                </p>
+
+                <h2>Privacy</h2>
+                <p>
+                  Your files are processed on your device and never leave it. There is no upload step, and we don't run
+                  analytics that identify you. You can read the details in the
+                  <a href="/privacy.html">privacy policy</a>.
+                </p>
+
+                <h2>Contact</h2>
+                <p>
+                  Questions or suggestions? Write to <a href="mailto:hello@tools.example">hello@tools.example</a>.
+                  We read everything and reply as soon as we can.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side">
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="shield-check"></i> Private by design</div>
+              <p>Files processed locally. Nothing is uploaded — every tool runs in your browser.</p>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="package"></i> Open source libraries</div>
+              <p>Built on libraries you can audit:</p>
+              <ul class="tips-list">
+                <li><i data-lucide="chevron-right"></i>browser-image-compression</li>
+                <li><i data-lucide="chevron-right"></i>PapaParse</li>
+                <li><i data-lucide="chevron-right"></i>pdf-lib</li>
+                <li><i data-lucide="chevron-right"></i>qr-code-styling</li>
+                <li><i data-lucide="chevron-right"></i>blueimp-md5 · Lucide</li>
+              </ul>
+            </div>
+            <div class="side-card">
+              <div class="sc-title"><i data-lucide="mail"></i> Contact</div>
+              <p><a href="mailto:hello@tools.example">hello@tools.example</a></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="related-section">
+        <div class="container">
+          <h2>Try the tools</h2>
+          <div class="related-grid" data-related="about"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/scripts/main.js"></script>
+    <script>
+      window.tools.renderRelated("about");
+    </script>
+  </body>
+</html>
