@@ -141,14 +141,19 @@ textarea {
 }
 
 .brand .brand-mark {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  color: var(--accent);
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #fff;
 }
 
 .brand .brand-mark svg {
-  width: 1em;
-  height: 1em;
+  width: 18px;
+  height: 18px;
 }
 
 .main-nav {
