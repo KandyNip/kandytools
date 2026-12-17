@@ -7,7 +7,7 @@
     { key: "keygen", name: "Password Generator", desc: "Passwords, UUIDs & hashes, locally", url: "/password-generator.html", icon: "key-round" },
     { key: "csv-cleaner", name: "CSV Cleaner", desc: "Dedupe & tidy messy files", url: "/csv-cleaner.html", icon: "file-text" },
     { key: "pdf-tools", name: "PDF Tools", desc: "Merge, split, rotate, watermark", url: "/pdf-tools.html", icon: "files" },
-    { key: "qr-generator", name: "QR Generator", desc: "Beautiful QR codes in seconds", url: "/qr-generator.html", icon: "qrcode" }
+    { key: "qr-generator", name: "QR Generator", desc: "Styled QR codes in seconds", url: "/qr-generator.html", icon: "qrcode" }
   ];
 
   function currentKey() {
@@ -50,7 +50,7 @@
       '<div class="footer-grid">' +
       '<div class="footer-brand">' +
       '<a class="brand" href="/"><span class="brand-mark"><i data-lucide="wrench"></i></span>tools<span class="dot">.</span></a>' +
-      "<p>A clean toolkit for everyday tasks. Every tool runs entirely in your browser — fast, private and free.</p>" +
+      "<p>Free tools that run in your browser. No uploads, no accounts, no tracking.</p>" +
       "</div>" +
       '<div class="footer-links">' + links + "</div>" +
       "</div>" +
