@@ -2,7 +2,7 @@
 
 ## 项目概览
 
-`tools.` — 纯前端（vanilla HTML/CSS/JS）本地工具集合，共 5 个工具 + 首页 + 3 个信息页（About/Privacy/Terms，AdSense 审核用）。**全部处理均在浏览器端完成，无任何服务端上传**。
+`KandyTools` — 纯前端（vanilla HTML/CSS/JS）本地工具集合，共 5 个工具 + 首页 + 3 个信息页（About/Privacy/Terms，AdSense 审核用）。**全部处理均在浏览器端完成，无任何服务端上传**。
 
 | 页面 | 依赖库（CDN） | 功能 |
 | --- | --- | --- |

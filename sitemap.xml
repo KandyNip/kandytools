@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/</loc>
+    <loc>https://kandytools.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/image-compressor.html</loc>
+    <loc>https://kandytools.com/image-compressor.html</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/password-generator.html</loc>
+    <loc>https://kandytools.com/password-generator.html</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/csv-cleaner.html</loc>
+    <loc>https://kandytools.com/csv-cleaner.html</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/pdf-tools.html</loc>
+    <loc>https://kandytools.com/pdf-tools.html</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/qr-generator.html</loc>
+    <loc>https://kandytools.com/qr-generator.html</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/about.html</loc>
+    <loc>https://kandytools.com/about.html</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/privacy.html</loc>
+    <loc>https://kandytools.com/privacy.html</loc>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://d79ea8f2-d063-44aa-b961-20c7fe6e1e01.dev.coze.site/terms.html</loc>
+    <loc>https://kandytools.com/terms.html</loc>
     <priority>0.3</priority>
   </url>
 </urlset>

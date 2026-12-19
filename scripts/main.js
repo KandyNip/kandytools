@@ -1,4 +1,4 @@
-/* tools. — shared shell: header / footer / helpers */
+/* KandyTools — shared shell: header / footer / helpers */
 (function () {
   "use strict";
 
@@ -30,8 +30,8 @@
     }
     el.innerHTML =
       '<div class="container header-inner">' +
-      '<a class="brand" href="/" aria-label="tools. home">' +
-      '<span class="brand-mark"><i data-lucide="wrench"></i></span>tools<span class="dot">.</span>' +
+      '<a class="brand" href="/" aria-label="KandyTools home">' +
+      '<span class="brand-mark"><i data-lucide="wrench"></i></span>KandyTools' +
       "</a>" +
       '<nav class="main-nav" aria-label="Tools">' + nav + "</nav>" +
       '<a class="btn btn-primary btn-sm header-cta" href="/qr-generator.html">Try free</a>' +
@@ -49,7 +49,7 @@
       '<div class="container">' +
       '<div class="footer-grid">' +
       '<div class="footer-brand">' +
-      '<a class="brand" href="/"><span class="brand-mark"><i data-lucide="wrench"></i></span>tools<span class="dot">.</span></a>' +
+      '<a class="brand" href="/"><span class="brand-mark"><i data-lucide="wrench"></i></span>KandyTools</a>' +
       "<p>Free tools that run in your browser. No uploads, no accounts, no tracking.</p>" +
       "</div>" +
       '<div class="footer-links">' + links + "</div>" +
@@ -57,7 +57,7 @@
       '<div class="footer-bottom">' +
       '<span class="privacy-note"><i data-lucide="shield-check"></i> All processing happens locally — files never leave your device.</span>' +
       '<span class="footer-legal"><a href="/about.html">About</a><span class="sep">·</span><a href="/privacy.html">Privacy</a><span class="sep">·</span><a href="/terms.html">Terms</a></span>' +
-      "<span>© " + new Date().getFullYear() + " tools. &mdash; built for privacy</span>" +
+      "<span>© " + new Date().getFullYear() + " KandyTools &mdash; built for privacy</span>" +
       "</div>" +
       "</div>";
   }
