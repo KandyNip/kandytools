@@ -69,8 +69,29 @@
                 <h2>Get in touch</h2>
                 <p>
                   Questions, suggestions, or just want to say hi? We'd love to hear from you. Reach us at
-                  <a href="mailto:hello@kandytools.com">hello@kandytools.com</a> — we read everything.
+                  <a href="mailto:hello@kandytools.com">hello@kandytools.com</a>, or use the form below.
                 </p>
+                <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                  <div class="cf-row">
+                    <div class="cf-field">
+                      <label class="cf-label" for="cf-name">Name</label>
+                      <input class="input" id="cf-name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe" />
+                    </div>
+                    <div class="cf-field">
+                      <label class="cf-label" for="cf-email">Email</label>
+                      <input class="input" id="cf-email" name="email" type="email" required autocomplete="email" placeholder="jane@example.com" />
+                    </div>
+                  </div>
+                  <div class="cf-field">
+                    <label class="cf-label" for="cf-message">Message</label>
+                    <textarea class="input" id="cf-message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+                  </div>
+                  <button class="btn btn-primary" id="cf-submit" type="submit">
+                    <i data-lucide="send"></i>
+                    <span class="btn-label">Send message</span>
+                  </button>
+                  <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+                </form>
               </div>
             </div>
           </div>
@@ -105,6 +126,46 @@
     <script src="/scripts/main.js"></script>
     <script>
       window.tools.renderRelated("about");
+    </script>
+    <script>
+      // Contact form — submitted via AJAX (Formspree), no page reload
+      (function () {
+        var form = document.getElementById("contact-form");
+        var status = document.getElementById("cf-status");
+        var submit = document.getElementById("cf-submit");
+        if (!form || !status || !submit) return;
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          if (submit.disabled) return;
+
+          var label = submit.querySelector(".btn-label");
+          var original = label ? label.textContent : "";
+          submit.disabled = true;
+          if (label) label.textContent = "Sending...";
+
+          try {
+            var res = await fetch(form.action, {
+              method: "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" }
+            });
+            if (res.ok) {
+              status.textContent = "Message sent! We'll get back to you soon.";
+              status.className = "cf-status cf-ok";
+              form.reset();
+            } else {
+              throw new Error("formspree http " + res.status);
+            }
+          } catch (err) {
+            status.textContent = "Something went wrong. Please email us directly.";
+            status.className = "cf-status cf-err";
+          } finally {
+            submit.disabled = false;
+            if (label) label.textContent = original;
+          }
+        });
+      })();
     </script>
   </body>
 </html>

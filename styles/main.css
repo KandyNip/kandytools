@@ -2476,3 +2476,56 @@ input[type="number"].input {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Contact form (About) ---------- */
+
+.contact-form {
+  max-width: 560px;
+  margin-top: 18px;
+}
+
+.cf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.cf-field {
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.cf-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.contact-form textarea.input {
+  min-height: 120px;
+}
+
+.cf-status {
+  display: none;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cf-status.cf-ok {
+  display: block;
+  color: var(--success);
+}
+
+.cf-status.cf-err {
+  display: block;
+  color: var(--danger);
+}
+
+@media (max-width: 560px) {
+  .cf-row {
+    grid-template-columns: 1fr;
+  }
+}
