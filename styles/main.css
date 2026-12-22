@@ -2351,6 +2351,9 @@ input[type="number"].input {
 
   .main-nav {
     margin-left: 4px;
+    /* Fade edge: hints that more tools are off-screen to the right (CSS mask, scroll/unclickable unaffected) */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
   }
 
   .side {
