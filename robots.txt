@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kandytools.com/sitemap.xml
+Sitemap: https://www.kandytools.com/sitemap.xml
